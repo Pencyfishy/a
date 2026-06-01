@@ -1,0 +1,123 @@
+:root{
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#4f46e5;
+  --radius:12px;
+  --shadow: 0 6px 18px rgba(15,23,42,0.08);
+}
+
+[data-theme="dark"]{
+  --bg:#0b1220;
+  --card:#0f1724;
+  --muted:#9ca3af;
+  --accent:#7c3aed;
+  color:#e6eef8;
+  --shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:inherit;
+  padding:24px;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+.header h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:28px;
+  margin:0;
+  letter-spacing:0.6px;
+}
+.icon-btn{
+  background:transparent;
+  border:0;
+  font-size:22px;
+  cursor:pointer;
+  color:inherit;
+}
+
+.menu{
+  position:fixed;
+  right:24px;
+  top:72px;
+  background:var(--card);
+  padding:12px;
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  z-index:40;
+}
+.hidden{display:none}
+
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+.input-card{margin-bottom:18px}
+
+.row{display:flex;gap:10px;margin-bottom:10px}
+input[type="text"],input[type="date"],input[type="time"],select,textarea{
+  padding:10px;border-radius:8px;border:1px solid #e6e9ee;font-size:14px;flex:1;background:transparent;color:inherit;
+}
+textarea{min-height:60px;resize:vertical}
+button{background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.list-card{background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;text-align:center;border-bottom:1px solid #eef2f7;font-size:13px}
+th{color:var(--muted);font-weight:600}
+
+.tag{
+  display:inline-block;padding:4px 8px;border-radius:999px;background:#eef2ff;color:#1e3a8a;font-size:12px;margin:2px;
+}
+
+/* 完了タスクタイトル（取り消し線を外し色を薄くする） */
+.done-title {
+  font-weight: 600;
+  color: #6b7280;
+}
+
+/* 危機感の色分け（背景） */
+.danger-cell{border-radius:8px;padding:6px 8px;color:#111827;font-weight:600;display:inline-block;min-width:72px}
+.lv1{background:#b3e5ff}
+.lv2{background:#b2ffb2}
+.lv3{background:#fff59d}
+.lv4{background:#ffcc80}
+.lv5{background:#ff8a80}
+
+/* 危機感バー */
+.danger-bar{
+  height:10px;border-radius:999px;background:#eee;overflow:hidden;margin-top:6px;
+}
+.danger-fill{height:100%;background:linear-gradient(90deg,#4f46e5,#ef4444);}
+
+/* 操作ボタン */
+.small-btn{padding:6px 8px;font-size:13px;border-radius:8px;border:0;cursor:pointer}
+.small-btn.ghost{background:transparent;color:var(--accent);border:1px solid #e6e9ee}
+.small-btn.danger{background:#ef4444;color:white}
+
+/* スナックバー（Undo） */
+.snackbar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--card);padding:10px 12px;border-radius:10px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;
+}
+.snackbar.hidden{display:none}
+
+/* ドラッグ中の視覚フィードバック */
+tr.dragging{opacity:0.5}
+tr.placeholder{outline:2px dashed #cbd5e1}
+
+/* responsive */
+@media(max-width:900px){
+  .lists{grid-template-columns:1fr}
+  .row{flex-direction:column}
+}

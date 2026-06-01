@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Homework Command Center</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Homework Command Center</h1>
+      <div class="header-right">
+        <button class="icon-btn" id="hamburger" aria-label="menu">☰</button>
+      </div>
+    </header>
+
+    <nav id="menu" class="menu hidden" aria-hidden="true">
+      <button id="toggleDelete">削除モード: OFF</button>
+      <button id="toggleDark">ダークモード: OFF</button>
+      <button id="clearAll">未完了を全削除</button>
+      <button id="export">エクスポート（JSON）</button>
+      <button id="importBtn">インポート（JSON）</button>
+      <input id="importFile" type="file" accept="application/json" class="hidden" />
+    </nav>
+
+    <section class="card input-card" aria-label="タスク追加">
+      <div class="row">
+        <input id="title" placeholder="課題名" />
+        <input id="deadlineDate" type="date" />
+        <input id="deadlineTime" type="time" placeholder="任意" />
+      </div>
+      <div class="row">
+        <select id="amount">
+          <option value="1">少ない</option>
+          <option value="2" selected>普通</option>
+          <option value="3">多い</option>
+        </select>
+        <input id="tags" placeholder="タグ（カンマ区切り）" />
+        <button id="addBtn">追加</button>
+      </div>
+      <div class="row">
+        <textarea id="memo" placeholder="メモ（任意）"></textarea>
+      </div>
+    </section>
+
+    <section class="lists">
+      <div class="list-card">
+        <h2>未完了の課題</h2>
+        <table>
+          <thead>
+            <tr><th>課題</th><th>締切</th><th>量</th><th>タグ</th><th>危機感</th><th>操作</th></tr>
+          </thead>
+          <tbody id="taskList"></tbody>
+        </table>
+      </div>
+
+      <div class="list-card">
+        <h2>完了した課題</h2>
+        <table>
+          <thead>
+            <tr><th>課題</th><th>締切</th><th>量</th><th>タグ</th><th>危機感</th><th>操作</th></tr>
+          </thead>
+          <tbody id="doneList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="snackbar" class="snackbar hidden">
+      <span id="snackMsg"></span>
+      <button id="undoBtn" class="small-btn ghost">元に戻す</button>
+    </div>
+
+    <footer class="footer">
+      <small id="savedAt">最後の保存: —</small>
+      <small style="margin-left:12px;color:#6b7280">現在のタブ: Homework Command Center</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
